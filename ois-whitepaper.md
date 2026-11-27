@@ -342,7 +342,7 @@ Real-world enterprise content repositories expose rich, multi-valued properties 
 ---
 
 ## 4. Reference Implementation: OpenCrawling
-The open-source **OpenCrawling** platform serves as the reference implementation for OIS. It showcases how a decoupled, Java 25 runtime can scale ingestion using Kafka, Apache Tika 4 text extraction, in-flight Pre-Embedding Governance Gates, Spring AI embeddings, and multi-target persistence across vector databases (PostgreSQL/pgvector, Milvus, Qdrant, Vespa, Solr, OpenSearch), cloud migration sidecars (Apache Ozone, AWS S3), and open lakehouse tables (Apache Iceberg).
+The open-source **[OpenCrawling](https://gitlab.com/opencrawling-group/opencrawling)** platform serves as the reference implementation for OIS. It showcases how a decoupled, Java 25 runtime can scale ingestion using Kafka, Apache Tika 4 text extraction, in-flight Pre-Embedding Governance Gates, Spring AI embeddings, and multi-target persistence across vector databases (PostgreSQL/pgvector, Milvus, Qdrant, Vespa, Solr, OpenSearch), cloud migration sidecars (Apache Ozone, AWS S3), and open lakehouse tables (Apache Iceberg).
 
 ```
                   +--------------------------------+

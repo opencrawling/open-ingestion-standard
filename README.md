@@ -76,6 +76,12 @@ ajv validate -s schemas/job.schema.json -d examples/sample-job.json
 
 ---
 
+## 🏗️ Reference Implementation
+
+The official open-source reference implementation of the Open Ingestion Standard is **[OpenCrawling](https://gitlab.com/opencrawling-group/opencrawling)** (hosted on GitLab, with full documentation in the [OpenCrawling Wiki](https://gitlab.com/opencrawling-group/opencrawling/-/wikis/home)).
+
+---
+
 ## 🤝 How to Contribute
 
 We welcome standard designers, platform developers, and enterprise search vendors to participate.

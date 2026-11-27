@@ -111,7 +111,7 @@ The Technical Committee will conduct its business and draft all deliverables in 
 - OIS Payload Validation Examples:
   https://github.com/opencrawling/open-ingestion-standard/tree/master/examples
 - OpenCrawling Reference Implementation Codebase:
-  https://github.com/opencrawling/opencrawling (An independent open-source reference implementation of the Open Ingestion Standard providing enterprise connector runtimes, Claim Check handling, cloud sidecar migration, open lakehouse table output via Apache Iceberg, and secure context retrieval via Model Context Protocol).
+  https://gitlab.com/opencrawling-group/opencrawling (An independent open-source reference implementation of the Open Ingestion Standard providing enterprise connector runtimes, Claim Check handling, cloud sidecar migration, open lakehouse table output via Apache Iceberg, and secure context retrieval via Model Context Protocol).
 
 ---
 

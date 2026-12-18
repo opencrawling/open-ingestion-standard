@@ -41,10 +41,12 @@ timeline
   - Finalize core validation constraints in [document.schema.json](schemas/document.schema.json) and [job.schema.json](schemas/job.schema.json), establishing standard extensions for CMIS repositories, BPMN 2.0 workflow engines (including real-time `bpmn:transitionEvent` notifications), pre-embedding governance (`ois:governance`), and delegated multi-agent provenance (`ois:provenance`).
   - Standardize the Claim Check lifecycle (`claimCheckUri`), cryptographic binary integrity (`sha256`), and the persistent `<key>.ois.json` Cloud/Lakehouse Sidecar format (`sidecarUri`).
   - Formalize normative `FAIL_CLOSED` security evaluation semantics and Relationship-Based Access Control (`relationships` / ReBAC) tuple mappings.
-- [ ] **Multi-Valued Metadata & Lakehouse Schema Amendments**
+- [x] **Multi-Valued Metadata, Tombstones & Per-Step Provenance Amendments**
   - Standardize multi-valued declared metadata properties (strings and `date-time` properties accepting either a single scalar or an array of values via `anyOf`) to faithfully represent real-world enterprise content management (ECM) metadata (e.g., CMIS multi-valued properties, multi-author documents) without lossy concatenation.
   - Formalize normative schema definitions for streaming tombstones and explicit document lifecycle deletion events (`sample-document-delete.json`).
-  - Define mapping conventions from OIS document metadata and Zero-Trust access control lists into columnar Parquet/Iceberg schema definitions and table partition specs.
+  - Standardize per-step processing provenance (`ois:provenance.steps[]`) capturing step type, provider/engine/model identifiers, `modelChecksum`, SPDX `licenses`, `external` egress flag, confidence, and governance/review decisions.
+- [ ] **Lakehouse Columnar Mapping Conventions**
+  - Define formal mapping conventions from OIS document metadata and Zero-Trust access control lists into columnar Parquet/Iceberg (and Amazon S3 Tables) schema definitions and table partition specs.
 - [ ] **Initiate RFC (Request for Comments) Workflows**
   - Establish a formal RFC template and process for spec amendments.
   - Publish **RFC-001 (Security Identity & ReBAC Mapping)**: Discuss representation standards for Active Directory nested groups, OAuth 2.0 RFC 8693 delegated agent identities (`onBehalfOf` / `actorAgent`), and CNCF OpenFGA / Google Zanzibar relationship tuples.
@@ -63,13 +65,13 @@ timeline
   - Develop lightweight, cross-platform CLI validation tools (such as standalone `ois-validator` and runtime CLI integration via `oc schema validate`) to quickly validate streaming document payloads, `<key>.ois.json` sidecar files, and job configuration files against OIS schemas.
   - Support pre-crawl discovery and schema dry-run inspection in terminal environments.
 - [ ] **Standard SDK Libraries**
-  - **OIS Java Client SDK**: Maintain reference enterprise SDK (`oc-java-client-sdk`) for enterprise Java/Spring environments, providing typed builders for OIS document envelopes, JSON schema validation, gRPC streaming push clients, and Lakehouse sidecar parsers.
-  - **OIS Python SDK**: Target AI/ML developers creating RAG and Agentic Ingestion pipelines with packages for payload validation, governance redaction envelopes, and metadata formatting.
-  - **OIS TypeScript SDK**: Support Node.js/web-based backend, serverless functions, and Model Context Protocol (MCP) agent workflows.
-  - **OIS Go SDK**: Target high-performance cloud-native microservices and edge migration connector agents.
+  - [x] **OIS Java Client SDK**: Reference enterprise SDK (`oc-java-client-sdk`) for Java/Spring environments, providing typed builders for OIS document envelopes, RFC 8693 token exchange, gRPC streaming push clients, and Platform API v1 helpers.
+  - [x] **OIS Python SDK**: Reference Python SDK (`opencrawling-sdk`) for RAG and Agentic Ingestion pipelines with OIS ingest models, governance hook helpers, W3C tracing, and full Platform API v1 parity.
+  - [x] **OIS TypeScript SDK**: Reference TypeScript SDK (`@opencrawling/sdk`) for Node.js/web backends, serverless functions, and Model Context Protocol (MCP) agent workflows.
+  - [ ] **OIS Go SDK**: Target high-performance cloud-native microservices and edge migration connector agents.
 - [ ] **Conformance Test Suite**
-  - Establish a standard set of mock payloads, Fail-Closed ACL & ReBAC variations, `.ois.json` sidecar integrity checks, multi-valued property matrices, and Lakehouse Parquet projections.
-  - Provide an automated test harness to certify that third-party repository crawlers, output connectors, and lakehouse consumers are strictly OIS-compliant.
+  - [x] **Reference Sidecar & Tombstone Conformance**: Automated CI conformance validation (`OisSidecarConformanceTest` in OpenCrawling) verifying Apache Ozone, AWS S3, and FileSystem `.ois.json` sidecars, tombstones, governance blocks, and `ois:provenance.steps` directly against the canonical OIS schema.
+  - [ ] **Standalone Vendor-Neutral Conformance Harness**: Package a standalone test harness to certify that third-party repository crawlers, output connectors, and lakehouse consumers are strictly OIS-compliant.
 
 ---
 

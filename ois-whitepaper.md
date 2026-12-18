@@ -317,14 +317,14 @@ To index the dynamic execution state of process instances from engines like Camu
 * **Real-Time Transition Events (`bpmn:transitionEvent`)**: When a workflow transitions state (`TASK_ASSIGNED`, `TASK_COMPLETED`, `ACL_UPDATED`, `PROCESS_COMPLETED`, `PROCESS_TERMINATED`), the engine emits an event-driven OIS `UPSERT` or `DELETE` tombstone to mutate or revoke downstream permissions immediately.
 * **Security Model**: Security restrictions map dynamically based on runtime participation roles. The `security.permissions` array registers identities with types like `bpmn-assignee`, `bpmn-candidate-user`, `bpmn-candidate-group`, or `bpmn-supervisor` to restrict query visibility to users involved in the active task or process hierarchy.
 
-#### 3. Cloud & Lakehouse Migration Sidecars (`<key>.ois.json`) and Agentic Discovery
-When organizations decommission legacy ECM systems or consolidate content into distributed object stores (such as Apache Ozone or AWS S3), raw object storage natively lacks hierarchical CMIS metadata and source ACL semantics. OIS bridges this gap via the **Persistent Sidecar Convention**:
+#### 3. Cloud, Lakehouse & File System Archive Sidecars (`<key>.ois.json`) and Agentic Discovery
+When organizations decommission legacy ECM systems or consolidate content into distributed object stores (such as Apache Ozone or AWS S3) or mounted archive file systems (NFS/SMB), raw storage natively lacks hierarchical CMIS metadata and source ACL semantics. OIS bridges this gap via the **Persistent Sidecar Convention**:
 * **Companion `<key>.ois.json` Envelope**: Alongside each migrated binary object `<key>`, the writer persists `<key>.ois.json` conforming to `document.schema.json`, recording `content.sha256`, `content.sizeBytes`, `content.sidecarUri`, normalized `metadata`, and `security`.
 * **Agentic Migration & Sidecar Retrieval**: Autonomous AI agents can discover, filter, and inspect `.ois.json` sidecar envelopes under Zero-Trust ACL enforcement (`FAIL_CLOSED`) without downloading bulky raw binaries or re-crawling legacy sources.
-* **Delegated Provenance & Governance Audit**: Agent-triggered jobs (`trigger.mode: "AGENTIC"`) capture delegated human identity (`ois:provenance.onBehalfOf` and `actorAgent` per OAuth 2.0 RFC 8693) and pre-embedding PII redaction outcomes (`ois:governance`).
+* **Delegated & Per-Step Provenance + Governance Audit**: Agent-triggered jobs (`trigger.mode: "AGENTIC"`) capture delegated human identity (`ois:provenance.onBehalfOf` and `actorAgent` per OAuth 2.0 RFC 8693), per-step processing lineage (`ois:provenance.steps[]` recording engine/model, checksum, SPDX licenses, `external` egress flag, confidence, and decisions), and in-flight governance/PII redaction outcomes (`ois:governance`) across both RAG and archive/migration pipelines.
 
-#### 4. Open Lakehouse Table Architectures (Apache Iceberg)
-In addition to object sidecars, OIS maps structured document records, lineage, and Zero-Trust access control lists into open columnar lakehouse table formats managed by **Apache Iceberg** (and Apache Parquet):
+#### 4. Open Lakehouse Table Architectures (Apache Iceberg & Amazon S3 Tables)
+In addition to object sidecars, OIS maps structured document records, lineage, and Zero-Trust access control lists into open columnar lakehouse table formats managed by **Apache Iceberg** (including **Amazon S3 Tables** and Apache Parquet):
 * **ACID Transactions & Snapshot Isolation**: Guarantees serializable commits for batch and streaming ingestion pipelines with built-in time-travel and partition pruning capabilities.
 * **Preserved Access Control Columns**: Ingested records carry explicit Zero-Trust permission columns (`allowed_principals`, `denied_principals`, `security_owner`) enabling downstream analytical engines (such as DuckDB, Trino, and Apache Spark) to enforce row-level access control without data duplication.
 * **Dynamic Schema Evolution**: Allows enterprise metadata and extracted document entities to dynamically evolve lakehouse schemas across ingestion runs.
@@ -336,13 +336,14 @@ Real-world enterprise content repositories expose rich, multi-valued properties 
   * **Governance Decisions (`ois:governance.decision`)**: `ALLOW` (approved without alteration), `REDACT` (PII or sensitive spans sanitized), `DROP` (rejected and blocked from downstream ingestion).
   * **Provenance Triggers (`ois:provenance.triggeredBy`)**: Open string field supporting extensible trigger mechanisms (`scheduler`, `webhook`, `mcp-agent`, `api`, `system`, `event`).
   * **Delegated Multi-Agent Identity**: Bounded to the human user's source permissions (`onBehalfOf`, OAuth 2.0 RFC 8693 `sub`) with the orchestrating agent recorded in `actorAgent` (`act.sub`).
+  * **Per-Step Processing Provenance (`ois:provenance.steps[]`)**: Records every transformation, extraction, governance, or AI capability-provider step applied to a document in execution order (`step`, `use`, `family`, `provider`, `engine`, `engineVersion`, `model`, `modelChecksum`, SPDX `licenses`, `external` egress indicator, `label`, `confidence`, `decision`, `reviewer`, `at`).
   * **Open Identity Namespaces**: `identityType` remains open to accommodate domain-specific namespaces (`cmis-user`, `cmis-group`, `windows-sid`, `oauth-group`, `bpmn-assignee`), while downstream runtimes map `*-user` and `*-group` consistently.
-  * **Protected Governance Keys**: Compliant pipeline runtimes MUST treat `ois:provenance` and `ois:governance` as protected keys to prevent transformation hooks or crawlers from forging authorization or redaction claims.
+  * **Protected Governance Keys**: Compliant pipeline runtimes MUST treat `ois:provenance` (including `ois:provenance.steps`) and `ois:governance` as protected keys to prevent transformation hooks or crawlers from forging authorization, step lineage, or redaction claims.
 
 ---
 
 ## 4. Reference Implementation: OpenCrawling
-The open-source **[OpenCrawling](https://gitlab.com/opencrawling-group/opencrawling)** platform serves as the reference implementation for OIS. It showcases how a decoupled, Java 25 runtime can scale ingestion using Kafka, Apache Tika 4 text extraction, in-flight Pre-Embedding Governance Gates, Spring AI embeddings, and multi-target persistence across vector databases (PostgreSQL/pgvector, Milvus, Qdrant, Vespa, Solr, OpenSearch), cloud migration sidecars (Apache Ozone, AWS S3), and open lakehouse tables (Apache Iceberg).
+The open-source **[OpenCrawling](https://gitlab.com/opencrawling-group/opencrawling)** platform serves as the reference implementation for OIS. It showcases how a decoupled, Java 25 runtime can scale ingestion using Kafka, Apache Tika 4 text extraction, composable transformation and in-flight Governance Gates (for both RAG and archive pipelines), Spring AI embeddings, and multi-target persistence across vector databases (PostgreSQL/pgvector, Milvus, Qdrant, Vespa, Solr, OpenSearch, Elasticsearch), archive sidecars (Apache Ozone, AWS S3, local/NFS/SMB file systems), and open lakehouse tables (Apache Iceberg and Amazon S3 Tables).
 
 ```
                   +--------------------------------+

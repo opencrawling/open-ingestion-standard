@@ -22,12 +22,12 @@ An open specification, community manifesto, and schema standard for secure, deco
 
 ## 📖 Overview
 
-The **Open Ingestion Standard (OIS)** solves the challenge of moving data from enterprise source systems (such as SharePoint, S3 buckets, relational databases, CMIS repositories, cloud enterprise content platforms, BPMN 2.0 workflow engines, and streaming push protocols) to downstream **Vector Databases / RAG architectures**, **Cloud / Lakehouse Object Storage** (such as Apache Ozone and AWS S3), and **Open Lakehouse Table Formats** (such as Apache Iceberg).
+The **Open Ingestion Standard (OIS)** solves the challenge of moving data from enterprise source systems (such as SharePoint, S3 buckets, relational databases, CMIS repositories, cloud enterprise content platforms, BPMN 2.0 workflow engines, and streaming push protocols) to downstream **Vector Databases / RAG architectures**, **Cloud / Lakehouse Object Storage & Archive File Systems** (such as Apache Ozone, AWS S3, and NFS/SMB trees), and **Open Lakehouse Table Formats** (such as Apache Iceberg and Amazon S3 Tables).
 
 OIS defines:
-1. **[MANIFESTO.md](MANIFESTO.md)**: The architectural pillars of zero-trust fail-closed security mapping, in-flight pre-embedding governance, asynchronous claim checks & persistent `.ois.json` sidecar envelopes, open lakehouse tables, and vendor-neutrality.
-2. **Unified Document Payload & Sidecar Schema (`schemas/document.schema.json`)**: A standard JSON schema to package extracted text, `SHA-256` binary checksums, rich metadata (`cmis:*`, `bpmn:*`, `ois:provenance`, `ois:governance`) supporting lossless multi-valued properties (`anyOf: [string, array of strings]`), and Fail-Closed Security structures (ACLs + ReBAC relationship tuples) — usable as an in-flight streaming message, as a persistent `<key>.ois.json` sidecar file in object storage, and as structured records in open lakehouse tables (Apache Iceberg).
-3. **Unified Job Configuration Schema (`schemas/job.schema.json`)**: A platform-agnostic configuration schema (YAML/JSON) to declare scheduled or agent-triggered (`AGENTIC` / `ON_DEMAND`) crawlers, pre-embedding PII governance gates, and vector, lakehouse table, or object-storage target writers.
+1. **[MANIFESTO.md](MANIFESTO.md)**: The architectural pillars of zero-trust fail-closed security mapping, in-flight governance across RAG and archive pipelines, asynchronous claim checks & persistent `.ois.json` sidecar envelopes, per-step processing provenance, open lakehouse tables, and vendor-neutrality.
+2. **Unified Document Payload & Sidecar Schema (`schemas/document.schema.json`)**: A standard JSON schema to package extracted text, `SHA-256` binary checksums, rich metadata (`cmis:*`, `bpmn:*`, `ois:provenance` including per-step `steps[]` lineage, `ois:governance`) supporting lossless multi-valued properties (`anyOf: [string, array of strings]`), and Fail-Closed Security structures (ACLs + ReBAC relationship tuples) — usable as an in-flight streaming message, as a persistent `<key>.ois.json` sidecar file in object storage or archive file systems, and as structured records in open lakehouse tables (Apache Iceberg / S3 Tables).
+3. **Unified Job Configuration Schema (`schemas/job.schema.json`)**: A platform-agnostic configuration schema (YAML/JSON) to declare scheduled or agent-triggered (`AGENTIC` / `ON_DEMAND`) crawlers, composable `pipeline.steps` (extraction, governance, transformation, capability-provider plugins), and vector, lakehouse table, file system, or object-storage target writers.
 4. **[ois-whitepaper.md](ois-whitepaper.md)**: Comprehensive architectural white paper detailing the enterprise ingestion and migration crisis, core pillars, schemas, and reference designs.
 
 ---
@@ -45,7 +45,7 @@ OIS defines:
   * **`sample-document.json`**: Complete OIS document payload showing nested ACL SIDs.
   * **`sample-document-cmis.json`**: OIS document payload with `cmis:*` repository properties and ACLs.
   * **`sample-document-bpmn2.json`**: OIS document payload with `bpmn:*` process instance state and active task permissions.
-  * **`sample-document-sidecar-migration.json`**: Persistent `<key>.ois.json` cloud migration sidecar with `sha256` checksum, `ois:provenance` (`RFC 8693` delegated agent identity), `ois:governance` PII redaction record, and ReBAC `relationships`.
+  * **`sample-document-sidecar-migration.json`**: Persistent `<key>.ois.json` cloud migration sidecar with `sha256` checksum, `ois:provenance` (`RFC 8693` delegated agent identity and per-step `steps[]` provenance), `ois:governance` PII redaction record, and ReBAC `relationships`.
   * **`sample-document-delete.json`**: OIS document tombstone payload (`action: "DELETE"`).
   * **`sample-job.json` / `sample-job.yaml`**: Complete OIS scheduled job configuration file.
   * **`sample-job-cmis.json` / `sample-job-cmis.yaml`**: CMIS repository crawling job configuration.

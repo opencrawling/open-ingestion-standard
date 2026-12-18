@@ -162,7 +162,7 @@
             },
             "governance": {
               "type": "object",
-              "description": "In-flight pre-embedding governance and PII redaction gate executed prior to chunking/vectorization or object migration.",
+              "description": "In-flight governance and PII redaction gate executed prior to chunking/vectorization or archive/object migration.",
               "properties": {
                 "enabled": {
                   "type": "boolean",
@@ -228,6 +228,35 @@
                 }
               }
             },
+            "steps": {
+              "type": "array",
+              "description": "Ordered, composable transformation and governance steps applied to each document in sequence (recorded in ois:provenance.steps).",
+              "items": {
+                "type": "object",
+                "required": [
+                  "use"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Optional identifier for this step within the pipeline."
+                  },
+                  "use": {
+                    "type": "string",
+                    "description": "Step type identifier (e.g. extract-text, governance, metadata, filter, mustache, migration-mapping, throttle, or a custom capability-provider plugin)."
+                  },
+                  "provider": {
+                    "type": "string",
+                    "description": "Optional capability provider identifier when the step delegates to a pluggable engine or model."
+                  },
+                  "config": {
+                    "type": "object",
+                    "description": "Step-specific configuration parameters.",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            },
             "chunking": {
               "type": "object",
               "required": [
@@ -279,11 +308,11 @@
           "properties": {
             "type": {
               "type": "string",
-              "description": "Identifier of the destination writer connector class (e.g. pgvector, elasticsearch, milvus, ozone, s3)."
+              "description": "Identifier of the destination writer connector class (e.g. pgvector, elasticsearch, milvus, ozone, s3, filesystem, iceberg)."
             },
             "sidecarEnabled": {
               "type": "boolean",
-              "description": "When writing to cloud/lakehouse object storage targets (e.g. Apache Ozone, AWS S3), persist a companion <key>.ois.json sidecar envelope alongside each raw binary object."
+              "description": "When writing to cloud/lakehouse object storage or archive file systems (e.g. Apache Ozone, AWS S3, NFS/SMB), persist a companion <key>.ois.json sidecar envelope alongside each raw binary object."
             },
             "verifySha256": {
               "type": "boolean",

@@ -63,7 +63,21 @@
       },
       "transformation": {
         "strategy": "none"
-      }
+      },
+      "steps": [
+        {
+          "id": "extract-text",
+          "use": "extract-text"
+        },
+        {
+          "id": "pii-governance",
+          "use": "governance",
+          "provider": "presidio",
+          "config": {
+            "defaultAction": "REDACT"
+          }
+        }
+      ]
     },
     "output": {
       "type": "ozone",

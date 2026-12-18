@@ -67,7 +67,7 @@
         "sidecarUri": {
           "type": "string",
           "format": "uri-reference",
-          "description": "URI reference pointing to the persistent <key>.ois.json sidecar envelope stored alongside the raw binary in cloud/lakehouse object storage (e.g. Apache Ozone, AWS S3)."
+          "description": "URI reference pointing to the persistent <key>.ois.json sidecar envelope stored alongside the raw binary in cloud/lakehouse object storage or archive file systems (e.g. Apache Ozone, AWS S3, NFS/SMB)."
         },
         "sha256": {
           "type": "string",
@@ -347,12 +347,91 @@
               "type": "string",
               "format": "date-time",
               "description": "ISO 8601 timestamp when the document envelope was generated."
+            },
+            "steps": {
+              "type": "array",
+              "description": "The processing steps applied to the document, in the order they ran: which provider, engine or model ran each one, under which licenses, and what it decided for this document.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "use"
+                ],
+                "properties": {
+                  "step": {
+                    "type": "string",
+                    "description": "The step's identifier in the job or scenario."
+                  },
+                  "use": {
+                    "type": "string",
+                    "description": "The step's type, e.g. extract-text, ocr, classify, governance, review."
+                  },
+                  "family": {
+                    "type": "string",
+                    "description": "The capability family of the provider (ocr, layout, classify, extract, translate, pii, ...)."
+                  },
+                  "provider": {
+                    "type": "string",
+                    "description": "The provider's identifier."
+                  },
+                  "engine": {
+                    "type": "string",
+                    "description": "The engine that ran the step."
+                  },
+                  "engineVersion": {
+                    "type": "string",
+                    "description": "The engine's version."
+                  },
+                  "model": {
+                    "type": "string",
+                    "description": "The model, for model-based providers."
+                  },
+                  "modelChecksum": {
+                    "type": "string",
+                    "pattern": "^sha256:[0-9a-f]{64}$",
+                    "description": "The model's checksum."
+                  },
+                  "licenses": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "SPDX identifiers of the provider's engine and model licenses."
+                  },
+                  "external": {
+                    "type": "boolean",
+                    "description": "Whether the provider sends content outside the installation."
+                  },
+                  "label": {
+                    "type": "string",
+                    "description": "The step's result for this document, e.g. a classification label."
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "The confidence of that result."
+                  },
+                  "decision": {
+                    "type": "string",
+                    "description": "A decision on the document: a governance outcome or a reviewer's decision."
+                  },
+                  "reviewer": {
+                    "type": "string",
+                    "description": "Who made a review decision."
+                  },
+                  "at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "When the step ran or the decision was made."
+                  }
+                }
+              }
             }
           }
         },
         "ois:governance": {
           "type": "object",
-          "description": "In-flight pre-embedding governance and PII redaction audit record.",
+          "description": "In-flight governance and PII redaction audit record applied prior to chunking, embedding, or archive persistence.",
           "required": [
             "decision"
           ],

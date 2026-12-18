@@ -35,7 +35,33 @@
       "triggeredBy": "mcp-agent",
       "onBehalfOf": "alice.martin@company.com",
       "actorAgent": "spiffe://company.com/agent/migration-copilot",
-      "ingestedAt": "2026-10-15T14:25:11Z"
+      "ingestedAt": "2026-10-15T14:25:11Z",
+      "steps": [
+        {
+          "step": "extract-text",
+          "use": "extract-text",
+          "engine": "Apache Tika",
+          "engineVersion": "4.0.0",
+          "licenses": [
+            "Apache-2.0"
+          ],
+          "external": false,
+          "at": "2026-10-15T14:25:09Z"
+        },
+        {
+          "step": "pii-governance",
+          "use": "governance",
+          "family": "pii",
+          "provider": "presidio",
+          "engine": "Microsoft Presidio",
+          "licenses": [
+            "MIT"
+          ],
+          "external": false,
+          "decision": "REDACT",
+          "at": "2026-10-15T14:25:10Z"
+        }
+      ]
     },
     "ois:governance": {
       "decision": "REDACT",

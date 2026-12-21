@@ -1,6 +1,6 @@
 # Community Specification Contributor License Agreement 1.0
 
-By making a Contribution to this repository, I agree to the terms of the following documents located at [https://github.com/CommunitySpecification/1.0](https://github.com/CommunitySpecification/1.0) (and included in this repository):
+By making a Contribution to this repository, I agree to the terms of the following documents located at [https://github.com/CommunitySpecification/1.0](https://github.com/CommunitySpecification/1.0):
 
 (a) Community Specification License 1.0 ([COMMUNITY_SPECIFICATION_LICENSE.md](COMMUNITY_SPECIFICATION_LICENSE.md))
 

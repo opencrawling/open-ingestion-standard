@@ -343,7 +343,7 @@ Real-world enterprise content repositories expose rich, multi-valued properties 
 ---
 
 ## 4. Reference Implementation: OpenCrawling
-The open-source **[OpenCrawling](https://gitlab.com/opencrawling-group/opencrawling)** platform serves as the reference implementation for OIS. It showcases how a decoupled, Java 25 runtime can scale ingestion using Kafka, Apache Tika 4 text extraction, composable transformation and in-flight Governance Gates (for both RAG and archive pipelines), Spring AI embeddings, and multi-target persistence across vector databases (PostgreSQL/pgvector, Milvus, Qdrant, Vespa, Solr, OpenSearch, Elasticsearch), archive sidecars (Apache Ozone, AWS S3, local/NFS/SMB file systems), and open lakehouse tables (Apache Iceberg and Amazon S3 Tables).
+The independent open-source **[OpenCrawling](https://gitlab.com/opencrawling-group/opencrawling)** platform (licensed under Apache License 2.0 and pursuing the Apache Incubator track) serves as a reference implementation for OIS. It showcases how a decoupled, Java 25 runtime can scale ingestion using Kafka, Apache Tika 4 text extraction, composable transformation and in-flight Governance Gates (for both RAG and archive pipelines), Spring AI embeddings, and multi-target persistence across vector databases (PostgreSQL/pgvector, Milvus, Qdrant, Vespa, Solr, OpenSearch, Elasticsearch), archive sidecars (Apache Ozone, AWS S3, local/NFS/SMB file systems), and open lakehouse tables (Apache Iceberg and Amazon S3 Tables). OIS itself remains strictly vendor-neutral and independent of any single runtime.
 
 ```
                   +--------------------------------+
@@ -378,16 +378,19 @@ By decoupling the embedding consumer from the database writer, OpenCrawling achi
 ---
 
 ## 5. Roadmap & Open Governance
-The OIS Initiative is designed for long-term community stewardship. The project roadmap is split into three phases:
+The OIS Initiative is designed for long-term, vendor-neutral community stewardship under a lightweight, zero-cost governance model:
 
-1. **Phase 1: Schema Stabilization (Current)**
-   * Finalize the OIS 1.0 specifications (`document.schema.json` and `job.schema.json`), including `.ois.json` sidecar conventions, `FAIL_CLOSED` security semantics, ReBAC tuples, pre-embedding governance, and agentic job triggers.
-   * Implement automated CI schema validation across all reference examples.
-2. **Phase 2: Client SDKs & Conformance Tools**
-   * Release official Java, Python, TypeScript, and Go SDKs to help developers write compliant source connectors, governance gates, and output writers.
-   * Publish CLI validation binaries and conformance test suites (`ois-conformance`).
-3. **Phase 3: OASIS Open Standardization**
-   * Transition the standard to the **OASIS Open Ingestion Standard (OIS) Technical Committee** (see [OASIS-PROPOSAL.md](OASIS-PROPOSAL.md)) to guarantee long-term vendor neutrality and formal alignment with OASIS CMIS, CoSAI, Data Provenance, and XACML/ACAL.
+1. **Phase 1: Community Specification 1.0 & Core Contract Stabilization (Current)**
+   * Operate under the **[Community Specification 1.0](COMMUNITY_SPECIFICATION_LICENSE.md)** framework (Joint Development Foundation / Linux Foundation) with Git-native consensus governance ([GOVERNANCE.md](GOVERNANCE.md)), a crisp patent commitment scope ([SCOPE.md](SCOPE.md)), and dual-artifact licensing ([LICENSE.md](LICENSE.md): CSL 1.0 for specifications; Apache License 2.0 for schemas, Protobuf definitions, examples, and tooling).
+   * Finalize the focused OIS v1.0 core contract (`document.schema.json`, `job.schema.json`, and planned Protobuf bindings), covering the canonical document envelope and tombstones, provenance metadata, `FAIL_CLOSED` `ALLOW`/`DENY` ACL semantics and revocation, ReBAC tuples, pre-embedding governance, and agentic job triggers.
+   * Maintain automated CI schema validation across all reference examples.
+2. **Phase 2: Client SDKs, Conformance Tools & W3C Community Group Transition**
+   * Advance multi-language SDKs (Java, Python, TypeScript, Go), CLI validation binaries, and a standalone conformance test suite (`ois-conformance`).
+   * Transition OIS to a dedicated **W3C Community Group** (see [docs/w3c-community-group-proposal.md](docs/w3c-community-group-proposal.md)) offering zero membership fees, W3C Royalty-Free patent commitments (W3C CLA / Final Specification Agreement), alignment with W3C agentic web work, and compatibility with Apache Software Foundation licensing policies.
+   * **Single Legal Regime:** OIS operates under Community Specification 1.0 today; upon formation of the W3C Community Group, contributors will coordinate a clean transition of the specification text to W3C's legal regime rather than mixing specification licenses simultaneously.
+3. **Phase 3: Ecosystem Adoption & Future Formal Standardization**
+   * Drive interoperability across AI/MCP frameworks, open lakehouses, and enterprise ECM connectors.
+   * The previously drafted **OASIS Open Ingestion Standard (OIS) Technical Committee** track ([OASIS-PROPOSAL.md](OASIS-PROPOSAL.md)) is currently paused, while keeping the door open for future formal SDO standardization once broad industry adoption and organizational backing mature.
 
 ---
 

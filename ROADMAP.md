@@ -27,34 +27,40 @@ Our ultimate goal is to establish a secure, vendor-neutral, and decoupled specif
 ```mermaid
 timeline
     title OIS Specification Roadmap
-    Phase 1 : Schema Stabilization (OIS 1.0) : RFC Process (ReBAC, Lakehouse, Metadata) : Multi-Valued ECM Schemas
-    Phase 2 : Multi-language SDKs (Java, Python, TS, Go) : CLI Tools & Ingestion Validators : Conformance Test Suite
-    Phase 3 : AI Framework & MCP Integrations : Open Lakehouse & ECM Connectors : OASIS Open Standardization
+    Phase 1 : Community Spec 1.0 Governance : OIS v1.0 Core Contract (JSON Schema & Protobuf) : RFC Process & Validation
+    Phase 2 : Multi-language SDKs (Java, Python, TS, Go) : CLI Tools & Conformance Harness : W3C Community Group Transition
+    Phase 3 : AI Framework & MCP Integrations : Open Lakehouse & ECM Bridging : Future Formal SDO Track
 ```
 
 ---
 
-## 🛠️ Phase 1: Specification Stabilization & Schema 1.0.0 (Short-Term)
-**Focus:** Finalize current schemas, validate core zero-trust security assumptions, support enterprise metadata models, and formalize the extension and RFC process.
+## 🛠️ Phase 1: Community Specification 1.0 Governance & OIS v1.0 Core Contract (Short-Term)
+**Focus:** Establish lightweight, vendor-neutral Git-native governance and finalize the focused OIS v1.0 core contract (canonical document envelope & tombstones, provenance metadata, Zero-Trust `ALLOW`/`DENY` ACL semantics & revocation, and machine-readable JSON Schema + Protobuf bindings).
 
+- [x] **Adopt Community Specification 1.0 Governance**
+  - Adopt the Joint Development Foundation / Linux Foundation **Community Specification 1.0** framework ([COMMUNITY_SPECIFICATION_LICENSE.md](COMMUNITY_SPECIFICATION_LICENSE.md), [CONTRIBUTOR_LICENSE_AGREEMENT.md](CONTRIBUTOR_LICENSE_AGREEMENT.md), [SCOPE.md](SCOPE.md), [GOVERNANCE.md](GOVERNANCE.md), [CONTRIBUTING.md](CONTRIBUTING.md), [LICENSE.md](LICENSE.md), [NOTICES.md](NOTICES.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)).
+  - Establish clean dual-artifact licensing (CSL 1.0 for normative specifications; Apache License 2.0 for schemas, Protobuf definitions, examples, and validation tooling) and clear separation from independent implementations such as OpenCrawling (an Apache 2.0 reference implementation pursuing the Apache Incubator track).
 - [x] **Release OIS 1.0.0-RC1 (Release Candidate)**
   - Finalize core validation constraints in [document.schema.json](schemas/document.schema.json) and [job.schema.json](schemas/job.schema.json), establishing standard extensions for CMIS repositories, BPMN 2.0 workflow engines (including real-time `bpmn:transitionEvent` notifications), pre-embedding governance (`ois:governance`), and delegated multi-agent provenance (`ois:provenance`).
   - Standardize the Claim Check lifecycle (`claimCheckUri`), cryptographic binary integrity (`sha256`), and the persistent `<key>.ois.json` Cloud/Lakehouse Sidecar format (`sidecarUri`).
-  - Formalize normative `FAIL_CLOSED` security evaluation semantics and Relationship-Based Access Control (`relationships` / ReBAC) tuple mappings.
+  - Formalize normative `FAIL_CLOSED` `ALLOW`/`DENY` ACL evaluation semantics, permission revocation, and Relationship-Based Access Control (`relationships` / ReBAC) tuple mappings.
 - [x] **Multi-Valued Metadata, Tombstones & Per-Step Provenance Amendments**
   - Standardize multi-valued declared metadata properties (strings and `date-time` properties accepting either a single scalar or an array of values via `anyOf`) to faithfully represent real-world enterprise content management (ECM) metadata (e.g., CMIS multi-valued properties, multi-author documents) without lossy concatenation.
   - Formalize normative schema definitions for streaming tombstones and explicit document lifecycle deletion events (`sample-document-delete.json`).
   - Standardize per-step processing provenance (`ois:provenance.steps[]`) capturing step type, provider/engine/model identifiers, `modelChecksum`, SPDX `licenses`, `external` egress flag, confidence, and governance/review decisions.
+- [ ] **Protocol Buffers (Protobuf) Contract Bindings (`proto/`)**
+  - Publish normative `.proto` definitions aligned 1:1 with the OIS v1.0 canonical document envelope, provenance metadata, and Zero-Trust ACL/revocation semantics for high-throughput gRPC and event-streaming implementations.
 - [ ] **Lakehouse Columnar Mapping Conventions**
   - Define formal mapping conventions from OIS document metadata and Zero-Trust access control lists into columnar Parquet/Iceberg (and Amazon S3 Tables) schema definitions and table partition specs.
-- [ ] **Initiate RFC (Request for Comments) Workflows**
-  - Establish a formal RFC template and process for spec amendments.
+- [x] **Establish RFC (Request for Comments) Workflows**
+  - Establish a formal RFC issue template ([.github/ISSUE_TEMPLATE/rfc.md](.github/ISSUE_TEMPLATE/rfc.md)) and Pull Request legal/validation checklist ([.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md)).
+- [ ] **Publish Initial Core RFCs**
   - Publish **RFC-001 (Security Identity & ReBAC Mapping)**: Discuss representation standards for Active Directory nested groups, OAuth 2.0 RFC 8693 delegated agent identities (`onBehalfOf` / `actorAgent`), and CNCF OpenFGA / Google Zanzibar relationship tuples.
   - Publish **RFC-002 (Open Lakehouse Table Format & Streaming Producer Semantics)**: Specify standardized streaming ingestion into Apache Iceberg and Delta Lake tables, including row-level Zero-Trust security columns, audit hash chains, and compaction lifecycle.
-  - Publish **RFC-003 (Multi-Valued ECM Property Serialization & Streaming Push Boundaries)**: Standardize conventions for multi-valued arrays, nested schemas, and gRPC Push streaming boundaries.
+  - Publish **RFC-003 (Multi-Valued ECM Property Serialization & Protobuf/gRPC Push Boundaries)**: Standardize conventions for multi-valued arrays, nested schemas, and gRPC Push streaming boundaries.
 - [ ] **Public Schema Registries & CI Automation**
   - Host versioned JSON schema files at static, accessible endpoints for automated IDE/CI integrations.
-  - Set up automated schema testing using standard validator libraries in GitHub workflows, supporting cross-repository conformance suites (`ois-conformance`).
+  - Expand automated schema testing using standard validator libraries in GitHub workflows, supporting cross-repository conformance suites (`ois-conformance`).
 
 ---
 
@@ -75,19 +81,21 @@ timeline
 
 ---
 
-## 🌐 Phase 3: Integration, Compatibility & Governance (Long-Term)
-**Focus:** Drive wide-scale industry adoption, integrate with modern AI agentic protocols, and establish vendor-neutral standardization under OASIS Open.
+## 🌐 Phase 3: Ecosystem Adoption, W3C Community Group & Long-Term Standardization
+**Focus:** Drive wide-scale industry adoption, integrate with modern AI agentic protocols, transition OIS to a W3C Community Group, and keep the door open for future formal SDO standardization.
 
+- [ ] **W3C Community Group Formation (Planned Institutional Next Step)**
+  - Gather 5+ initial supporters and submit the **Open Ingestion Standard (OIS) W3C Community Group** proposal (see [docs/w3c-community-group-proposal.md](docs/w3c-community-group-proposal.md)) for zero-cost, vendor-neutral standardization under W3C's Royalty-Free patent policy (W3C CLA / Final Specification Agreement), aligning with W3C agentic web initiatives and Apache Software Foundation licensing compatibility.
+  - **Single Legal Regime:** Execute a clean, consensus-approved transition of the specification text from Community Specification 1.0 to W3C's legal regime upon group formation rather than mixing specification licenses simultaneously.
 - [ ] **AI Framework & Model Context Protocol (MCP) Integrations**
   - Build community-supported loaders and **Model Context Protocol (MCP)** tool contracts (e.g., `oc-mcp-server`) for AI orchestrators like **Spring AI**, **LlamaIndex**, **LangChain**, and **Haystack** to natively process OIS payloads, invoke pre-crawl discovery tools, and query `<key>.ois.json` lakehouse sidecars under Zero-Trust ACL filtering.
 - [ ] **Open Lakehouse & Enterprise Cloud ECM Bridging**
-  - Partner with open-source ingestion platforms (such as Apache ManifoldCF), distributed object stores (such as Apache Ozone), and open table engines (such as **Apache Iceberg** and **OLake**) to support zero-loss ECM-to-Lakehouse migrations and standardized OIS streaming ingestion pipelines.
+  - Partner with open-source ingestion platforms (such as OpenCrawling and Apache ManifoldCF), distributed object stores (such as Apache Ozone), and open table engines (such as **Apache Iceberg** and **OLake**) to support zero-loss ECM-to-Lakehouse migrations and standardized OIS streaming ingestion pipelines.
   - Provide reference OIS bridging for enterprise Cloud ECM systems (Hyland Content Innovation Cloud, Microsoft SharePoint Online, Alfresco Cloud, OpenText Documentum, IBM FileNet).
-- [ ] **OASIS Open Standardization**
-  - Form the **OASIS Open Ingestion Standard (OIS) Technical Committee** with representatives from enterprise content management, cloud storage, lakehouse engine, connector vendors, and AI/vector database developers (see [OASIS-PROPOSAL.md](OASIS-PROPOSAL.md) and [OASIS-CHARTER.txt](OASIS-CHARTER.txt)).
-  - Advance OIS to a ratified OASIS Standard, collaborating with the **OASIS CMIS**, **OASIS CoSAI** (Coalition for Secure AI), **OASIS Data Provenance**, and **OASIS XACML/ACAL** Technical Committees.
+- [ ] **Future Formal Standards Body Track (OASIS Track Currently Paused)**
+  - The previously drafted **OASIS Open Ingestion Standard (OIS) Technical Committee** track ([OASIS-PROPOSAL.md](OASIS-PROPOSAL.md) and [OASIS-CHARTER.txt](OASIS-CHARTER.txt)) is currently paused to avoid premature membership fees and heavyweight committee overhead. The door remains open for future formal standardization (e.g., W3C Working Group or OASIS TC) once broad multi-vendor adoption and organizational backing mature.
 
 ---
 
 ## 🤝 Contributing
-We welcome help on all phases of this roadmap. If you are interested in working on schema refinements, SDKs, or integrations, please view our [MANIFESTO.md](MANIFESTO.md), participate in open issues, or start a new RFC discussion on GitHub!
+We welcome help on all phases of this roadmap. If you are interested in working on schema refinements, Protobuf bindings, SDKs, or integrations, please review [SCOPE.md](SCOPE.md), [GOVERNANCE.md](GOVERNANCE.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [MANIFESTO.md](MANIFESTO.md), or open an RFC issue on GitHub!

@@ -51,6 +51,8 @@ All compliant implementations of the **Open Ingestion Standard (OIS)** MUST adhe
 
 ---
 
-## 🤝 Signatures & Adherence
+## 🤝 Signatures, Adherence & Open Governance
 
 By adopting this manifesto, vendors, platform architects, and developers pledge to design tools, connectors, and output adapters that conform to the OIS schemas, fostering a collaborative, lock-in-free future for enterprise data routing.
+
+OIS is developed as a vendor-neutral open specification under the **[Community Specification 1.0](COMMUNITY_SPECIFICATION_LICENSE.md)** framework (see [SCOPE.md](SCOPE.md), [GOVERNANCE.md](GOVERNANCE.md), [CONTRIBUTING.md](CONTRIBUTING.md), [LICENSE.md](LICENSE.md), and [NOTICES.md](NOTICES.md)), with a planned transition to a **W3C Community Group** under a single legal regime as multi-organization participation grows. Independent implementations—such as the Apache 2.0 [OpenCrawling](https://gitlab.com/opencrawling-group/opencrawling) reference implementation—are governed separately from the OIS specification.

@@ -49,14 +49,15 @@ The OIS Community Group intends to coordinate and maintain technical alignment w
 - **Specifications:** Developed under the standard **W3C Community Contributor License Agreement (CLA)** and **W3C Final Specification Agreement (FSA)** (Royalty-Free patent policy, zero W3C membership fees required).
 - **Schemas, Protobuf Definitions, Examples & Validation Tooling:** Licensed under **Apache License, Version 2.0** (`Apache-2.0`).
 
-## Initial Supporters (5+ Required for W3C Launch)
+## Initial Supporters (3 of 5 Required Confirmed)
 
-To launch a W3C Community Group, at least five (5) individuals with W3C accounts must support the proposal.
+To launch a W3C Community Group, at least five (5) individuals with W3C accounts must support the proposal. W3C account handles will be collected and verified for all supporters prior to formal submission on [w3.org/community](https://www.w3.org/community/).
 
-| # | Name | Affiliation | W3C Account / GitHub Handle | Status |
+| # | Name | Role / Status | GitHub Handle | W3C Account Handle |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Piergiorgio Lucidi | Independent / OpenCrawling | `@OpenPj` (W3C handle: *TBD*) | Proposed Chair / Maintainer |
-| 2 | *Supporter 2 (TBD)* | *Organization / Independent* | *W3C handle / GitHub* | Pending confirmation |
-| 3 | *Supporter 3 (TBD)* | *Organization / Independent* | *W3C handle / GitHub* | Pending confirmation |
-| 4 | *Supporter 4 (TBD)* | *Organization / Independent* | *W3C handle / GitHub* | Pending confirmation |
-| 5 | *Supporter 5 (TBD)* | *Organization / Independent* | *W3C handle / GitHub* | Pending confirmation |
+| 1 | **Piergiorgio Lucidi** | Initial Proposer / Editor | [@OpenPj](https://github.com/OpenPj) | *TBD (before submission)* |
+| 2 | **Luis Cabaceira** | Confirmed Initial Supporter | *TBD* | *TBD (before submission)* |
+| 3 | **Michael Cizmar** | Confirmed Initial Supporter | *TBD* | *TBD (before submission)* |
+| 4 | *Open Slot — Supporter 4 (TBD)* | *Seeking additional supporter* | *TBD* | *TBD (before submission)* |
+| 5 | *Open Slot — Supporter 5 (TBD)* | *Seeking additional supporter* | *TBD* | *TBD (before submission)* |
+| 6+ | *Additional Supporters Welcome* | *Optional (encouraged for balance)* | *TBD* | *TBD (before submission)* |

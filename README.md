@@ -24,20 +24,28 @@ An open specification, community manifesto, and schema standard for secure, deco
 
 The **Open Ingestion Standard (OIS)** solves the challenge of moving data from enterprise source systems (such as SharePoint, S3 buckets, relational databases, CMIS repositories, cloud enterprise content platforms, BPMN 2.0 workflow engines, and streaming push protocols) to downstream **Vector Databases / RAG architectures**, **Cloud / Lakehouse Object Storage & Archive File Systems** (such as Apache Ozone, AWS S3, and NFS/SMB trees), and **Open Lakehouse Table Formats** (such as Apache Iceberg and Amazon S3 Tables).
 
-OIS defines:
-1. **[MANIFESTO.md](MANIFESTO.md)**: The architectural pillars of zero-trust fail-closed security mapping, in-flight governance across RAG and archive pipelines, asynchronous claim checks & persistent `.ois.json` sidecar envelopes, per-step processing provenance, open lakehouse tables, and vendor-neutrality.
-2. **Unified Document Payload & Sidecar Schema (`schemas/document.schema.json`)**: A standard JSON schema to package extracted text, `SHA-256` binary checksums, rich metadata (`cmis:*`, `bpmn:*`, `ois:provenance` including per-step `steps[]` lineage, `ois:governance`) supporting lossless multi-valued properties (`anyOf: [string, array of strings]`), and Fail-Closed Security structures (ACLs + ReBAC relationship tuples) — usable as an in-flight streaming message, as a persistent `<key>.ois.json` sidecar file in object storage or archive file systems, and as structured records in open lakehouse tables (Apache Iceberg / S3 Tables).
-3. **Unified Job Configuration Schema (`schemas/job.schema.json`)**: A platform-agnostic configuration schema (YAML/JSON) to declare scheduled or agent-triggered (`AGENTIC` / `ON_DEMAND`) crawlers, composable `pipeline.steps` (extraction, governance, transformation, capability-provider plugins), and vector, lakehouse table, file system, or object-storage target writers.
-4. **[ois-whitepaper.md](ois-whitepaper.md)**: Comprehensive architectural white paper detailing the enterprise ingestion and migration crisis, core pillars, schemas, and reference designs.
+OIS defines a focused **v1.0 Core Contract** (see [SCOPE.md](SCOPE.md)):
+1. **Canonical Document Envelope & Lifecycle (`schemas/document.schema.json`)**: A standard data contract for extracted text, `SHA-256` binary checksums, lossless multi-valued metadata (`cmis:*`, `bpmn:*`), document lifecycle actions (`UPSERT`, `DELETE`), and tombstone deletes — usable as an in-flight streaming message, as a persistent `<key>.ois.json` sidecar file, or as structured lakehouse table records.
+2. **Provenance Metadata**: Source lineage, delegated multi-agent identity (`OAuth 2.0 RFC 8693`), and per-step processing provenance (`ois:provenance.steps[]`) alongside in-flight pre-embedding governance records (`ois:governance`).
+3. **Zero-Trust `ALLOW`/`DENY` ACL Semantics & Permission Revocation**: Normative Fail-Closed Access Control Lists, explicit `DENY` precedence, Relationship-Based Access Control (ReBAC) tuples, and immediate permission revocation via tombstone deletes.
+4. **Machine-Readable Contract Bindings & Conformance**: Normative JSON Schema definitions (`schemas/document.schema.json`, `schemas/job.schema.json`), planned/initial Protocol Buffers (Protobuf) bindings (`proto/`), and conformance validation rules for independent implementations.
+5. **[MANIFESTO.md](MANIFESTO.md) & [ois-whitepaper.md](ois-whitepaper.md)**: Architectural principles, design rationale, and reference designs.
 
 ---
 
 ## 📂 Repository Structure
 
 * **`MANIFESTO.md`**: Core values and engineering principles.
-* **`ROADMAP.md`**: Strategic phases, milestones, RFCs, and SDK deliverables.
+* **`ROADMAP.md`**: Strategic phases, milestones, RFCs, and standardization path.
 * **`ois-whitepaper.md`**: Comprehensive architectural white paper for OIS.
-* **`OASIS-PROPOSAL.md` / `OASIS-CHARTER.txt`**: Formal Technical Committee charter proposal for OASIS Open.
+* **Governance & Legal (`Community Specification 1.0`)**:
+  * **`SCOPE.md`**: Legal outer bounds of the OIS Working Group patent commitment.
+  * **`GOVERNANCE.md`** & **`MAINTAINERS.md`**: Consensus-based due process governance, roles, and roster.
+  * **`CONTRIBUTING.md`** & **`CONTRIBUTOR_LICENSE_AGREEMENT.md`**: RFC/PR workflow and Contributor License Agreement.
+  * **`LICENSE.md`**, **`COMMUNITY_SPECIFICATION_LICENSE.md`**, **`LICENSE`**, **`NOTICE`**, & **`NOTICES.md`**: Dual-artifact licensing (CSL 1.0 for specs; Apache-2.0 for schemas/code/examples) and Working Group notices.
+  * **`CODE_OF_CONDUCT.md`**: Contributor Covenant Code of Conduct.
+* **`docs/w3c-community-group-proposal.md`**: Draft proposal for the planned OIS W3C Community Group.
+* **`OASIS-PROPOSAL.md` / `OASIS-CHARTER.txt`**: Historical draft charter for the currently paused OASIS Technical Committee track (retained for future reference).
 * **`schemas/`**: Formal JSON Schema definitions.
   * **`document.schema.json`**: Schema validation rules for streaming document payloads and persistent `<key>.ois.json` sidecar envelopes.
   * **`job.schema.json`**: Schema validation rules for scheduled, event-driven, and agent-triggered ingestion/migration job configurations.
@@ -76,18 +84,29 @@ ajv validate -s schemas/job.schema.json -d examples/sample-job.json
 
 ---
 
+## 🏛️ Open Governance & Standardization Path
+
+OIS is a vendor-neutral open specification governed independently of any single runtime or vendor:
+
+- **Phase 1 (Active): Community Specification 1.0** — OIS operates today under the lightweight, Git-native **[Community Specification 1.0](COMMUNITY_SPECIFICATION_LICENSE.md)** framework (Joint Development Foundation / Linux Foundation), providing Royalty-Free copyright and patent grants scoped by [SCOPE.md](SCOPE.md), consensus-based due process in [GOVERNANCE.md](GOVERNANCE.md), and dual-artifact licensing in [LICENSE.md](LICENSE.md) (CSL 1.0 for specifications; Apache License 2.0 for schemas, Protobuf definitions, examples, and tooling). See [NOTICES.md](NOTICES.md) for license acceptance, withdrawals, and patent exclusion notices.
+- **Phase 2 (Planned Next Step): W3C Community Group** — As multi-organization participation grows, OIS plans to form a dedicated **W3C Community Group** (see draft proposal in [docs/w3c-community-group-proposal.md](docs/w3c-community-group-proposal.md)), offering zero membership fees, W3C Royalty-Free patent commitments (W3C CLA / Final Specification Agreement), alignment with W3C agentic web work, and compatibility with Apache Software Foundation licensing policies.
+- **Single Legal Regime:** OIS maintains a single legal regime at any given time. Today, OIS operates strictly under Community Specification 1.0; upon formation of the W3C Community Group, contributors will align on a clean, coordinated transition of the specification text to W3C's legal regime rather than mixing specification licenses simultaneously.
+- **Formal SDO Track (Paused):** The previously drafted OASIS Technical Committee track ([OASIS-PROPOSAL.md](OASIS-PROPOSAL.md) / [OASIS-CHARTER.txt](OASIS-CHARTER.txt)) is currently paused, while keeping the door open for future formal standardization once industry adoption and organizational backing mature.
+
+---
+
 ## 🏗️ Reference Implementation
 
-The official open-source reference implementation of the Open Ingestion Standard is **[OpenCrawling](https://gitlab.com/opencrawling-group/opencrawling)** (hosted on GitLab, with full documentation in the [OpenCrawling Wiki](https://gitlab.com/opencrawling-group/opencrawling/-/wikis/home)).
+**[OpenCrawling](https://gitlab.com/opencrawling-group/opencrawling)** (an independent **Apache License 2.0** project pursuing the Apache Incubator track; documentation in the [OpenCrawling Wiki](https://gitlab.com/opencrawling-group/opencrawling/-/wikis/home)) serves as an open-source reference implementation of OIS. OIS itself is a vendor-neutral open specification welcoming independent implementations across any language, runtime, or ecosystem.
 
 ---
 
 ## 🤝 How to Contribute
 
-We welcome standard designers, platform developers, and enterprise search vendors to participate.
-1. Review the [MANIFESTO.md](MANIFESTO.md).
+We welcome standard designers, platform developers, and enterprise search/AI vendors to participate under [GOVERNANCE.md](GOVERNANCE.md) and [CONTRIBUTING.md](CONTRIBUTING.md):
+1. Review [SCOPE.md](SCOPE.md), [MANIFESTO.md](MANIFESTO.md), and [LICENSE.md](LICENSE.md).
 2. Read the schema definitions in the `schemas/` folder.
-3. Open a **Request for Comments (RFC)** issue or submit a Pull Request to refine schemas.
+3. Open a **Request for Comments (RFC)** issue (using `.github/ISSUE_TEMPLATE/rfc.md`) or submit a Pull Request (which constitutes agreement to [CONTRIBUTOR_LICENSE_AGREEMENT.md](CONTRIBUTOR_LICENSE_AGREEMENT.md)).
 
 ---
 

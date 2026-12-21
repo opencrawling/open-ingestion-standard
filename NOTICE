@@ -1,0 +1,20 @@
+Open Ingestion Standard (OIS)
+Copyright 2026 Open Ingestion Standard (OIS) Contributors
+
+This repository includes governance, contribution, and licensing templates
+derived from the Community Specification 1.0 project
+(https://github.com/CommunitySpecification/Community_Specification),
+Copyright Joint Development Foundation, licensed under the Creative Commons
+Attribution 4.0 International License (CC-BY-4.0).
+
+The Community Specification License 1.0 (COMMUNITY_SPECIFICATION_LICENSE.md),
+Contributor License Agreement (CONTRIBUTOR_LICENSE_AGREEMENT.md), Governance
+Policy (GOVERNANCE.md), Contribution Policy (CONTRIBUTING.md), and Code of
+Conduct (CODE_OF_CONDUCT.md) are adopted from the upstream Community
+Specification 1.0 repository.
+
+Source code, JSON Schemas, Protocol Buffers (Protobuf) definitions, examples,
+and validation scripts in this repository are licensed under the Apache
+License, Version 2.0 (SPDX: Apache-2.0, see LICENSE) rather than the default
+MIT license referenced in the upstream Community Specification 04-license.md
+template.
